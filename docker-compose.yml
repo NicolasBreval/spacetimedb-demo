@@ -1,0 +1,15 @@
+services:
+  spacetimedb:
+    build:
+      context: .
+      dockerfile: ./docker/spacetimedb/Dockerfile
+    container_name: spacetimedb
+    hostname: spacetimedb
+    ports:
+      - "3000:3000"
+    volumes:
+      - spacetimedb_data:/var/lib/spacetimedb
+    restart: unless-stopped
+
+volumes:
+  spacetimedb_data:
